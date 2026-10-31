@@ -6,10 +6,7 @@ import com.sonar.PhoneShop.service.BrandService;
 import com.sonar.PhoneShop.util.Mapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("brands")
@@ -23,6 +20,18 @@ public class BrandController {
         Brand brand = Mapper.toEntity(brandDTO);
         brand = brandService.create(brand);
         return  ResponseEntity.ok(brand);
+    }
+
+    @GetMapping("{id}")
+    public ResponseEntity<?> getById(@PathVariable("id") Integer brandId){
+        Brand brand = brandService.getById(brandId);
+        return ResponseEntity.ok(Mapper.toBrandDTO(brand));
+    }
+
+    @PutMapping("{id}")
+    public ResponseEntity<?> updateById(@PathVariable("id") Integer brandId,@RequestBody BrandDTO brandDTO){
+         Brand updateBrand =  brandService.updateById(brandId,brandDTO);
+        return ResponseEntity.ok(updateBrand);
     }
 
 }
