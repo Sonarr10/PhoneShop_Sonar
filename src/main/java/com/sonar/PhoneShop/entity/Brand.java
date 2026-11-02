@@ -3,7 +3,7 @@ package com.sonar.PhoneShop.entity;
 
 import jakarta.persistence.*;
 import lombok.Data;
-import lombok.Generated;
+
 
 @Data
 @Entity

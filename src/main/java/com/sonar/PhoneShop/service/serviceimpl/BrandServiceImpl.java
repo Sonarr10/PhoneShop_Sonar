@@ -1,18 +1,17 @@
-package com.sonar.PhoneShop.serviceimpl;
+package com.sonar.PhoneShop.service.serviceimpl;
 
 import com.sonar.PhoneShop.dto.BrandDTO;
 import com.sonar.PhoneShop.entity.Brand;
-import com.sonar.PhoneShop.exception.ApiException;
 import com.sonar.PhoneShop.exception.ResourceNotFoundException;
 import com.sonar.PhoneShop.repository.BrandRepository;
 import com.sonar.PhoneShop.service.BrandService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
+//import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.HttpClientErrorException;
+//import org.springframework.web.client.HttpClientErrorException;
 
-import java.util.Optional;
+
+//import java.util.Optional;
 
 @Service
 public class BrandServiceImpl implements BrandService {
@@ -26,7 +25,7 @@ public class BrandServiceImpl implements BrandService {
 
     @Override
     public Brand getById(Integer id) {
-        Optional<Brand> brandOptional = brandRepository.findById(id);
+//        Optional<Brand> brandOptional = brandRepository.findById(id);
         //Not Good Way
 //        if(brandOptional.isPresent()){
 //            return brandOptional.get();
