@@ -2,6 +2,7 @@ package com.sonar.PhoneShop.controller;
 
 import com.sonar.PhoneShop.dto.BrandDTO;
 import com.sonar.PhoneShop.entity.Brand;
+import com.sonar.PhoneShop.mapper.BrandMapper;
 import com.sonar.PhoneShop.service.BrandService;
 import com.sonar.PhoneShop.util.Mapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,7 +18,8 @@ public class BrandController {
 
     @RequestMapping(method = RequestMethod.POST)
     public ResponseEntity<?> create(@RequestBody BrandDTO brandDTO){
-        Brand brand = Mapper.toEntity(brandDTO);
+//        Brand brand = Mapper.toEntity(brandDTO);
+        Brand brand = BrandMapper.INSTANCE.toBrand(brandDTO); //Use Map struct
         brand = brandService.create(brand);
         return  ResponseEntity.ok(brand);
     }
@@ -25,13 +27,13 @@ public class BrandController {
     @GetMapping("{id}")
     public ResponseEntity<?> getById(@PathVariable("id") Integer brandId){
         Brand brand = brandService.getById(brandId);
-        return ResponseEntity.ok(Mapper.toBrandDTO(brand));
+        return ResponseEntity.ok(BrandMapper.INSTANCE.toBrandDTO(brand));
     }
 
     @PutMapping("{id}")
     public ResponseEntity<?> updateById(@PathVariable("id") Integer brandId,@RequestBody BrandDTO brandDTO){
          Brand updateBrand =  brandService.updateById(brandId,brandDTO);
-        return ResponseEntity.ok(updateBrand);
+        return ResponseEntity.ok(BrandMapper.INSTANCE.toBrandDTO(updateBrand));
     }
 
 }
