@@ -8,6 +8,8 @@ import com.sonar.PhoneShop.service.BrandService;
 import org.springframework.beans.factory.annotation.Autowired;
 //import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 //import org.springframework.web.client.HttpClientErrorException;
 
 
@@ -42,5 +44,16 @@ public class BrandServiceImpl implements BrandService {
         Brand brand = getById(id);
         brand.setName(brandUpdate.getName());//@TODO Improve Update
         return brandRepository.save(brand);
+    }
+
+    @Override
+    public List<Brand> getBrands() {
+        return brandRepository.findAll();
+    }
+
+    @Override
+    public List<Brand> getBrands(String name) {
+//        return brandRepository.findByNameIgnoreCase(name);
+        return brandRepository.findByNameContainingIgnoreCase(name);
     }
 }
