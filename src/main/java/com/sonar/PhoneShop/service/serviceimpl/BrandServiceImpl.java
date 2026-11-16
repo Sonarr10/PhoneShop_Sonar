@@ -56,4 +56,15 @@ public class BrandServiceImpl implements BrandService {
 //        return brandRepository.findByNameIgnoreCase(name);
         return brandRepository.findByNameContainingIgnoreCase(name);
     }
+
+
+    @Override
+    public void deleteById(Integer id) {
+        Brand getBrand = getById(id);
+        if(getBrand != null){
+            brandRepository.deleteById(id);
+        }else {
+            throw new ResourceNotFoundException("Brand",id);
+        }
+    }
 }

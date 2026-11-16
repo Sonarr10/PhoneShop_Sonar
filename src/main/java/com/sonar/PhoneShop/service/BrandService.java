@@ -12,4 +12,5 @@ public interface BrandService  {
     Brand updateById(Integer id, BrandDTO brandUpdate);
     List<Brand>  getBrands();
     List<Brand> getBrands(String name);
+    void deleteById(Integer id);
 }

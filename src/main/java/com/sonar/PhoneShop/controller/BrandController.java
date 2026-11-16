@@ -41,21 +41,41 @@ public class BrandController {
         return ResponseEntity.ok(BrandMapper.INSTANCE.toBrandDTO(updateBrand));
     }
 
+//    @GetMapping
+//    public ResponseEntity<?> getBrands(){
+//        List<BrandDTO> allBrands =  brandService.getBrands().stream()
+//                .map(BrandMapper.INSTANCE::toBrandDTO)
+//                .toList();
+//        return ResponseEntity.ok(allBrands);
+//    }
+//
+//
+//    @GetMapping
+//    public ResponseEntity<?> getBrands(@RequestParam("name") String name){
+//        List<BrandDTO> allBrandsFilder = brandService.getBrands(name).stream()
+//                .map(BrandMapper.INSTANCE::toBrandDTO)
+//                .toList();
+//        return ResponseEntity.ok(allBrandsFilder);
+//    }
+
+
     @GetMapping
-    public ResponseEntity<?> getBrands(){
-        List<BrandDTO> allBrands =  brandService.getBrands().stream()
-                .map(BrandMapper.INSTANCE::toBrandDTO)
-                .toList();
-        return ResponseEntity.ok(allBrands);
+    public ResponseEntity<?> getBrands(@RequestParam(value = "name" ,required = false) String name){
+        List<Brand> brands;
+
+        if(name !=null && !name.trim().isEmpty()){
+            brands = brandService.getBrands(name);
+        }else {
+            brands = brandService.getBrands();
+        }
+
+        return ResponseEntity.ok(brands);
     }
 
-
-    @GetMapping("filter")
-    public ResponseEntity<?> getBrands(@RequestParam("name") String name){
-        List<BrandDTO> allBrandsFilder = brandService.getBrands(name).stream()
-                .map(BrandMapper.INSTANCE::toBrandDTO)
-                .toList();
-        return ResponseEntity.ok(allBrandsFilder);
+    @DeleteMapping("{id}")
+    public ResponseEntity<?> deleteBrand(@PathVariable("id") Integer brandId){
+        brandService.deleteById(brandId);
+        return ResponseEntity.ok("Brand Delete successfully.");
     }
 
 
