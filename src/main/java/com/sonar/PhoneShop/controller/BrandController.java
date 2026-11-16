@@ -11,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
@@ -40,37 +41,51 @@ public class BrandController {
          Brand updateBrand =  brandService.updateById(brandId,brandDTO);
         return ResponseEntity.ok(BrandMapper.INSTANCE.toBrandDTO(updateBrand));
     }
-
-//    @GetMapping
-//    public ResponseEntity<?> getBrands(){
-//        List<BrandDTO> allBrands =  brandService.getBrands().stream()
-//                .map(BrandMapper.INSTANCE::toBrandDTO)
-//                .toList();
-//        return ResponseEntity.ok(allBrands);
-//    }
-//
-//
-//    @GetMapping
-//    public ResponseEntity<?> getBrands(@RequestParam("name") String name){
-//        List<BrandDTO> allBrandsFilder = brandService.getBrands(name).stream()
-//                .map(BrandMapper.INSTANCE::toBrandDTO)
-//                .toList();
-//        return ResponseEntity.ok(allBrandsFilder);
-//    }
+    //Version1
+    /*
+    @GetMapping
+    public ResponseEntity<?> getBrands(){
+        List<BrandDTO> allBrands =  brandService.getBrands().stream()
+                .map(BrandMapper.INSTANCE::toBrandDTO)
+                .toList();
+        return ResponseEntity.ok(allBrands);
+    }
 
 
     @GetMapping
-    public ResponseEntity<?> getBrands(@RequestParam(value = "name" ,required = false) String name){
-        List<Brand> brands;
-
-        if(name !=null && !name.trim().isEmpty()){
-            brands = brandService.getBrands(name);
-        }else {
-            brands = brandService.getBrands();
-        }
-
-        return ResponseEntity.ok(brands);
+    public ResponseEntity<?> getBrands(@RequestParam("name") String name){
+        List<BrandDTO> allBrandsFilter = brandService.getBrands(name).stream()
+                .map(BrandMapper.INSTANCE::toBrandDTO)
+                .toList();
+        return ResponseEntity.ok(allBrandsFilter);
     }
+
+     */
+
+//Version2
+//    @GetMapping
+//    public ResponseEntity<?> getBrands(@RequestParam(value = "name" ,required = false) String name){
+//        List<Brand> brands;
+//
+//        if(name !=null && !name.trim().isEmpty()){
+//            brands = brandService.getBrands(name);
+//        }else {
+//            brands = brandService.getBrands();
+//        }
+//
+//        return ResponseEntity.ok(brands);
+//    }
+
+    //Version3
+    @GetMapping
+    public ResponseEntity<?> getBrands(@RequestParam Map<String,String> params){
+        List<BrandDTO> allBrandsFilter = brandService.getBrands(params).stream()
+                .map(BrandMapper.INSTANCE::toBrandDTO)
+                .toList();
+        return ResponseEntity.ok(allBrandsFilter);
+    }
+
+
 
     @DeleteMapping("{id}")
     public ResponseEntity<?> deleteBrand(@PathVariable("id") Integer brandId){
