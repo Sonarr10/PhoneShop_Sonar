@@ -1,12 +1,14 @@
 package com.sonar.PhoneShop.controller;
 
 import com.sonar.PhoneShop.dto.BrandDTO;
+import com.sonar.PhoneShop.dto.PageDTO;
 import com.sonar.PhoneShop.entity.Brand;
 import com.sonar.PhoneShop.mapper.BrandMapper;
 import com.sonar.PhoneShop.service.BrandService;
 import com.sonar.PhoneShop.util.Mapper;
 import org.apache.coyote.Response;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -79,10 +81,14 @@ public class BrandController {
     //Version3
     @GetMapping
     public ResponseEntity<?> getBrands(@RequestParam Map<String,String> params){
-        List<BrandDTO> allBrandsFilter = brandService.getBrands(params).stream()
+        Page<Brand> brands = brandService.getBrands(params);
+
+        PageDTO pageDTO = new PageDTO(brands);
+
+        /*List<BrandDTO> allBrandsFilter = brandService.getBrands(params).stream()
                 .map(BrandMapper.INSTANCE::toBrandDTO)
-                .toList();
-        return ResponseEntity.ok(allBrandsFilter);
+                .toList();*/
+        return ResponseEntity.ok(pageDTO);
     }
 
 
