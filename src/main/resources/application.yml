@@ -1,8 +1,8 @@
 spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/phoneshop
-    username: phoneshop
-    password: phoneshop123456
+    username: postgres
+    password: Sonar132533
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:

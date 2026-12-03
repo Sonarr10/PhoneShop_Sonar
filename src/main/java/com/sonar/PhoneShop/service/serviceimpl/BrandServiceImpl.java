@@ -23,8 +23,15 @@ import java.util.Map;
 
 @Service
 public class BrandServiceImpl implements BrandService {
-    @Autowired
-    private BrandRepository brandRepository;
+
+//    @Autowired
+//    private BrandRepository brandRepository;
+
+    private final BrandRepository brandRepository;
+
+    public BrandServiceImpl(BrandRepository brandRepository){
+        this.brandRepository = brandRepository;
+    }
 
     @Override
     public Brand create(Brand brand) {
